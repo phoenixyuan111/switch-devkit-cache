@@ -7,25 +7,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download official devkitPro packages
+      - name: Download devkitPro packages from mirror
         run: |
           set -euo pipefail
           mkdir -p pkgs
           cd pkgs
-          BASE="https://pkg.devkitpro.org/packages"
-          curl -fL --retry 3 -o devkita64-binutils-2.46.0-1-x86_64.pkg.tar.zst "$BASE/windows/x86_64/devkita64-binutils-2.46.0-1-x86_64.pkg.tar.zst"
-          curl -fL --retry 3 -o devkita64-gcc-16.1.0-1-x86_64.pkg.tar.zst "$BASE/windows/x86_64/devkita64-gcc-16.1.0-1-x86_64.pkg.tar.zst"
-          curl -fL --retry 3 -o devkita64-newlib-4.6.0.20260123-4-any.pkg.tar.zst "$BASE/devkita64-newlib-4.6.0.20260123-4-any.pkg.tar.zst"
-          curl -fL --retry 3 -o devkita64-rules-1.1.1-1-any.pkg.tar.zst "$BASE/devkita64-rules-1.1.1-1-any.pkg.tar.zst"
-          curl -fL --retry 3 -o libnx-4.12.0-1-any.pkg.tar.zst "$BASE/libnx-4.12.0-1-any.pkg.tar.zst"
-          curl -fL --retry 3 -o switch-tools-1.13.1-1-x86_64.pkg.tar.zst "$BASE/windows/x86_64/switch-tools-1.13.1-1-x86_64.pkg.tar.zst"
+          BASE="https://wii.leseratte10.de/devkitPro"
+          curl -fL --retry 3 --max-time 600 -o devkita64-gcc-15.2.0-7-windows_x86_64.pkg.tar.zst "$BASE/devkitA64/r29%20(2026-01)/devkita64-gcc-15.2.0-7-windows_x86_64.pkg.tar.zst"
+          curl -fL --retry 3 --max-time 600 -o devkita64-binutils-2.45.1-2-windows_x86_64.pkg.tar.zst "$BASE/devkitA64/r29%20(2026-01)/devkita64-binutils-2.45.1-2-windows_x86_64.pkg.tar.zst"
+          curl -fL --retry 3 --max-time 600 -o devkita64-newlib-4.6.0.20260123-4-any.pkg.tar.zst "$BASE/devkitA64/r29%20(2026-01)/devkita64-newlib-4.6.0.20260123-4-any.pkg.tar.zst"
+          curl -fL --retry 3 --max-time 600 -o devkita64-rules-1.1.1-1-any.pkg.tar.zst "$BASE/devkitA64/devkita64-rules/devkita64-rules-1.1.1-1-any.pkg.tar.zst"
+          curl -fL --retry 3 --max-time 600 -o libnx-4.12.0-1-any.pkg.tar.zst "$BASE/libnx/libnx-4.12.0-1-any.pkg.tar.zst"
+          curl -fL --retry 3 --max-time 600 -o switch-tools-1.13.1-1-windows_x86_64.pkg.tar.zst "$BASE/switch/switch-tools-1.13.1-1-windows_x86_64.pkg.tar.zst"
           cat <<'EOF' | sha256sum -c -
-          c516a70a31521b61e18759669c6f5c6718796a6cbb0b3c1c023a2ac418f79988  devkita64-binutils-2.46.0-1-x86_64.pkg.tar.zst
-          4ccf7ee6f3d85248f3b58708e44aa3e9f777479ff90cd4409a95862752e85400  devkita64-gcc-16.1.0-1-x86_64.pkg.tar.zst
+          3485ade0a8be199c0842a18c49516319137141bd2a84ab5135c198874f55c03b  devkita64-gcc-15.2.0-7-windows_x86_64.pkg.tar.zst
+          ca9a5b2a7065085834a7260b0e4723fd34c7bc7c261314205b992bba42dc3695  devkita64-binutils-2.45.1-2-windows_x86_64.pkg.tar.zst
           fc97ba1009a94b68f8714c3cc548ef697ca82687b72fe0c05a7ca3df81beb53e  devkita64-newlib-4.6.0.20260123-4-any.pkg.tar.zst
           2649cf7827243447070073acc2aa2fee152a0592fc30e827ceed803c565a1ede  devkita64-rules-1.1.1-1-any.pkg.tar.zst
           c6950bdf8e4b872ece492225368c03e633776329548a7494f91aa1e8f239cd8a  libnx-4.12.0-1-any.pkg.tar.zst
-          c9c5fc60e3dd2f82d7c6592611bd37cc610d150ef4fa75fe09ce329df998084d  switch-tools-1.13.1-1-x86_64.pkg.tar.zst
+          c9c5fc60e3dd2f82d7c6592611bd37cc610d150ef4fa75fe09ce329df998084d  switch-tools-1.13.1-1-windows_x86_64.pkg.tar.zst
           EOF
       - name: Pack archive
         run: |
@@ -36,4 +36,4 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release delete v1 -y || true
-          gh release create v1 --title "devkitPro win64" --notes "Official open-source devkitPro Windows x64 packages, SHA-256 verified." devkitpro-win64-r29.zip
+          gh release create v1 --title "devkitPro win64 r29" --notes "Official open-source devkitPro Windows x64 packages, SHA-256 verified." devkitpro-win64-r29.zip
